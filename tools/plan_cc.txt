@@ -1,0 +1,39 @@
+# 编译器 / VM / 错误路径 / OOM 测试
+WAIT 10000
+SEND CC hello.cpp
+SEND hello
+SEND ECHO int main() { int x = ; } > bad.cpp
+SEND CC bad.cpp
+SEND ECHO hello > f.txt
+SEND f.txt
+SEND ECHO // minver:1.0 mem:48KB > t2.cpp
+SEND ECHO "#include <iostream>" >> t2.cpp
+SEND ECHO using namespace std; >> t2.cpp
+SEND ECHO int fact(int n) { if (n <= 1) return 1; return n * fact(n-1); } >> t2.cpp
+SEND ECHO int main() { >> t2.cpp
+SEND ECHO   int a[5]; >> t2.cpp
+SEND ECHO   for (int i = 0; i < 5; i++) { a[i] = i * i; } >> t2.cpp
+SEND ECHO   int s = 0; >> t2.cpp
+SEND ECHO   for (int i = 0; i < 5; i++) { s += a[i]; } >> t2.cpp
+SEND ECHO   cout << "sum=" << s << " fact5=" << fact(5) << endl; >> t2.cpp
+SEND ECHO   int x; >> t2.cpp
+SEND ECHO   cout << "enter: "; >> t2.cpp
+SEND ECHO "  cin >> x; cout << x*2 << endl;" >> t2.cpp
+WAIT 1500
+SEND TYPE t2.cpp
+SEND CC t2.cpp
+SEND t2
+WAIT 1000
+SEND 7
+WAIT 800
+SEND ECHO # minver:1.0 mem:4KB > oom.py
+SEND ECHO s = "abc" >> oom.py
+SEND ECHO for i in range(300): >> oom.py
+SEND ECHO     s = s + "0123456789" >> oom.py
+SEND ECHO print(len(s)) >> oom.py
+WAIT 1000
+SEND TYPE oom.py
+SEND RUN oom.py
+WAIT 4000
+SEND VER
+WAIT 1000

@@ -1,0 +1,26 @@
+# PlatformIO build outputs
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# downloaded reference sources (not part of the project)
+_dl/
+
+# scratch / logs / temporary test outputs
+*.out
+*.log
+!tools/*.log
+serial_*.boot
+_gitver.txt
+_grep*.txt
+build.ps1.bak
+
+# python caches
+__pycache__/
+*.pyc
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

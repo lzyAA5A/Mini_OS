@@ -1,0 +1,8 @@
+WAIT 800
+SEND MD A:\MPYLIB\FULL\X
+SEND RD A:\MPYLIB\FULL\X
+SEND RD A:\MPYLIB\FULL\micropython\bluetooth\aioble-core
+SEND RD A:\MPYLIB\FULL\micropython\bluetooth\aioble-l2cap
+SEND RD A:\MPYLIB\FULL\micropython\bluetooth\aioble-server
+SEND DIR A:\MPYLIB\FULL\micropython\bluetooth
+WAIT 600

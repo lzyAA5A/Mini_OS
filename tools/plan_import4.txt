@@ -1,0 +1,11 @@
+WAIT 800
+SEND RUN A:\MPYT\t_misc_a.py
+WAIT 1200
+SEND RUN A:\MPYT\t_misc_b.py
+WAIT 1200
+SEND RUN A:\MPYT\t_misc_c.py
+WAIT 1200
+SEND RUN A:\MPYT\t_misc_d.py
+WAIT 1200
+SEND RUN A:\MPYT\t_misc_e.py
+WAIT 1500

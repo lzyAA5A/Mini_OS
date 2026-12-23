@@ -1,0 +1,28 @@
+# 最终验收测试
+WAIT 10000
+SEND SCRDUMP
+SEND SETIPINFO WIFI_ON=1 BT_ON=1
+SEND VER
+SEND SETIPINFO WIFI_ON=0 BT_ON=0
+SEND SETIPINFO display_mode=graph
+SEND VER
+SEND ECHO graph mode works
+SEND TYPE setupinfo.txt
+SEND SETIPINFO display_mode=text
+SEND VER
+SEND SETIPINFO screen_resolution=120*67
+SEND VER
+SEND ECHO small screen
+SEND SETIPINFO screen_resolution=240*135
+SEND VER
+SEND ECHO hi > A:\dev\console
+SEND ECHO # minver:2.0 mem:8KB > ver2.py
+SEND ECHO print("nope") >> ver2.py
+SEND RUN ver2.py
+SEND ECHO # minver:1.0 mem:8KB > ok.py
+SEND ECHO print("ok", 1+2) >> ok.py
+SEND RUN ok.py
+SEND SETIPINFO name=CARD-01
+SEND VER
+SEND SCRDUMP
+WAIT 1500

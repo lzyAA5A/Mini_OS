@@ -1,0 +1,8 @@
+# 验证根目录 DIR 能列出 dev 文件夹，并可 CD 进入
+WAIT 9000
+SEND DIR
+SEND CD dev
+SEND DIR
+SEND CD ..
+SEND DIR A:\dev
+WAIT 1000

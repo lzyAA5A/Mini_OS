@@ -1,0 +1,8 @@
+# RECV 上传 + MiniPython 新内建（ARGV/chr/join/pack_*）测试
+WAIT 500
+SEND DIR B:\
+SEND DIR B:\BIN
+SEND PY B:\BIN\PYTEST.PY hello world
+WAIT 1200
+SEND DIR B:\BIN
+WAIT 500

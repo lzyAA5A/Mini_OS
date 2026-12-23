@@ -1,0 +1,20 @@
+# CCEDIT save prompt: ESC with edits -> prompt; ESC cancels; Ctrl+Q -> prompt; y saves & quits
+WAIT 2500
+SEND VER
+WAIT 800
+SEND DEL A:\IDET5.CPP
+WAIT 600
+SEND CCEDIT A:\IDET5.CPP
+WAIT 1800
+RAW xyz
+WAIT 400
+RAW \x1b
+WAIT 800
+RAW \x1b
+WAIT 800
+RAW \x11
+WAIT 800
+RAW y
+WAIT 1200
+SEND TYPE A:\IDET5.CPP
+WAIT 900

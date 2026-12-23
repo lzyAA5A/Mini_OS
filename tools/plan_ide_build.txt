@@ -1,0 +1,30 @@
+# CCEDIT: type a full program (auto-pair / auto-indent), Ctrl+S save, Ctrl+R build+run, exit, DIR+TYPE+run verify
+WAIT 2500
+SEND VER
+WAIT 900
+SEND DEL A:\IDET4.CPP
+WAIT 600
+SEND DEL A:\IDET4.EXE
+WAIT 600
+SEND CCEDIT A:\IDET4.CPP
+WAIT 1800
+RAW int main() {
+RAW \r
+WAIT 400
+RAW cout << "hi!" << endl;
+RAW \r
+WAIT 400
+RAW \x13
+WAIT 600
+RAW \x12
+WAIT 30000
+RAW \x1b
+WAIT 900
+RAW \x1b
+WAIT 1200
+SEND TYPE A:\IDET4.CPP
+WAIT 900
+SEND DIR A:\IDET4*
+WAIT 700
+SEND IDET4
+WAIT 1500

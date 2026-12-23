@@ -1,0 +1,17 @@
+WAIT 800
+SEND RUN A:\MPYT\t_misc.py
+WAIT 3000
+SEND RUN A:\MPYT\t_math2.py
+WAIT 1500
+SEND RUN A:\MPYT\t_osrw.py
+WAIT 1500
+SEND RUN A:\MPYT\e1_notfound.py
+WAIT 1000
+SEND RUN A:\MPYT\e2_attr.py
+WAIT 1000
+SEND RUN A:\MPYT\e3_fromname.py
+WAIT 1000
+SEND RUN A:\MPYT\e4_dotted.py
+WAIT 1000
+SEND RUN A:\MPYT\e5_badcall.py
+WAIT 1000

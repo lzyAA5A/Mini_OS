@@ -1,0 +1,7 @@
+WAIT 800
+SEND DIR A:\
+SEND TYPE A:\readme.txt
+SEND TYPE A:\hello.cpp
+SEND TYPE A:\setupinfo.bak
+SEND SETUPINFO
+WAIT 500

@@ -1,0 +1,11 @@
+WAIT 500
+SEND CC hello.cpp
+WAIT 12000
+SEND hello
+WAIT 3000
+SEND ECHO int main() { int x = ; } > bad2.cpp
+SEND CC bad2.cpp
+WAIT 12000
+SEND MEM
+WAIT 800
+

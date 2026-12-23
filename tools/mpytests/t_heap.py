@@ -1,0 +1,17 @@
+print("h0", heap_free())
+import heapq
+print("h1", heap_free())
+import bisect
+print("h2", heap_free())
+import string
+print("h3", heap_free())
+import operator
+print("h4", heap_free())
+import errno
+print("h5", heap_free())
+import stat
+print("h6", heap_free())
+import keyword
+print("h7", heap_free())
+import os_path
+print("h8", heap_free())

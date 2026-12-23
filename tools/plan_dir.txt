@@ -1,0 +1,13 @@
+# 检查设备 DIR 是否能显示文件夹
+WAIT 9000
+SEND MD testdir
+SEND DIR
+SEND MD testdir\inside
+SEND DIR testdir
+SEND CD testdir
+SEND DIR
+SEND CD ..
+SEND RD testdir\inside
+SEND RD testdir
+SEND DIR
+WAIT 1000

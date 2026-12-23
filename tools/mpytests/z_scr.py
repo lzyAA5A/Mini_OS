@@ -1,0 +1,6 @@
+print("k", getkey(), scr_cols(), scr_rows())
+scr_clear()
+scr_text(2, 2, "HELLO SNAKE", 65535, 0)
+scr_put(0, 0, 35, 2047, 0)
+scr_flush()
+print("scr ok")

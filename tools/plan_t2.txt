@@ -1,0 +1,8 @@
+# t2.cpp 补全并运行
+WAIT 9000
+SEND ECHO } >> t2.cpp
+SEND CC t2.cpp
+SEND t2
+WAIT 1000
+SEND 7
+WAIT 1200

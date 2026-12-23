@@ -1,0 +1,17 @@
+WAIT 800
+SEND RUN A:\MPYT\u_heapq.py
+WAIT 1200
+SEND RUN A:\MPYT\u_bisect.py
+WAIT 1200
+SEND RUN A:\MPYT\u_string.py
+WAIT 1200
+SEND RUN A:\MPYT\u_operator.py
+WAIT 1200
+SEND RUN A:\MPYT\u_errno.py
+WAIT 1200
+SEND RUN A:\MPYT\u_stat.py
+WAIT 1200
+SEND RUN A:\MPYT\u_keyword.py
+WAIT 1200
+SEND RUN A:\MPYT\u_os_path.py
+WAIT 1200

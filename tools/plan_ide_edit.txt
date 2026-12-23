@@ -1,0 +1,20 @@
+# CCEDIT interactive: typing, auto-pair/skip-over, Ctrl+B compile error panel, Ctrl+S save, exit, TYPE verify
+WAIT 1500
+SEND 
+WAIT 300
+SEND CCEDIT A:\IDET1.CPP
+WAIT 1500
+RAW int x = f(
+WAIT 500
+RAW )
+WAIT 500
+RAW \x02
+WAIT 12000
+RAW \x1b
+WAIT 700
+RAW \x13
+WAIT 700
+RAW \x1b
+WAIT 900
+SEND TYPE A:\IDET1.CPP
+WAIT 900

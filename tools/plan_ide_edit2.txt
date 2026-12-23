@@ -1,0 +1,21 @@
+# CCEDIT auto-indent / brace expansion / auto-dedent / Ctrl+S / ESC exit / TYPE verify
+WAIT 2500
+SEND VER
+WAIT 800
+SEND DEL A:\IDET3.CPP
+WAIT 700
+SEND CCEDIT A:\IDET3.CPP
+WAIT 2000
+RAW int f() {
+RAW \r
+WAIT 400
+RAW return 1;
+RAW \r
+WAIT 400
+RAW }
+RAW \x13
+WAIT 600
+RAW \x1b
+WAIT 900
+SEND TYPE A:\IDET3.CPP
+WAIT 900

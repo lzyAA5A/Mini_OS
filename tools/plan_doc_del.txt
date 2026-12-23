@@ -1,0 +1,6 @@
+# 删除旧示例文档，随后复位以重新生成
+WAIT 800
+SEND DEL A:\readme.txt
+SEND DEL A:\DOCS\DEV.TXT
+SEND DEL A:\DOCS\MANUAL.TXT
+WAIT 500

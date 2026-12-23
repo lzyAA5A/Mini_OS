@@ -1,0 +1,7 @@
+# 清空重装后的默认状态确认
+WAIT 12000
+SEND DIR
+SEND TYPE setupinfo.txt
+SEND VER
+SEND SCRDUMP
+WAIT 1200

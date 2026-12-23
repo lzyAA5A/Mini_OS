@@ -1,0 +1,25 @@
+# 核心命令测试计划
+WAIT 9000
+SEND VER
+SEND DIR
+SEND TYPE setupinfo.txt
+SEND MEM
+SEND PS
+SEND ECHO hello world
+SEND ECHO redir test > test1.txt
+SEND TYPE test1.txt
+SEND COPY test1.txt test2.txt
+SEND REN test2.txt test3.txt
+SEND DEL test1.txt
+SEND MD subdir
+SEND CD subdir
+SEND DIR
+SEND CD ..
+SEND RD subdir
+SEND DIR
+SEND SETIPINFO name=CARD-01
+SEND VER
+SEND TYPE A:\dev\mem
+SEND RUN hello.bat
+SEND HELP
+WAIT 1500

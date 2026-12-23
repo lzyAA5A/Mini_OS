@@ -1,0 +1,4 @@
+WAIT 800
+SEND DIR A:\MPYLIB\FULL\micropython\bluetooth\aioble
+SEND DIR A:\MPYLIB\FULL\micropython\bluetooth
+WAIT 1000

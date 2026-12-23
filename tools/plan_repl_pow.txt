@@ -1,0 +1,20 @@
+SEND REPL
+WAIT 1200
+SEND 2**10
+SEND 2**3**2
+SEND -2**2
+SEND 2**-1
+SEND 4**0.5
+SEND 10**9
+SEND x = 3
+SEND x **= 2
+SEND x
+SEND y = 7
+SEND y //= 2
+SEND y
+SEND 0 < 5 < 10
+SEND 0 < 15 < 10
+SEND 1 < 2 < 3 < 4
+SEND 3 > 2 > 1
+RAW \x04
+WAIT 800

@@ -1,0 +1,10 @@
+# diagnose device state after failed IDE build plan
+WAIT 2500
+SEND VER
+WAIT 800
+SEND DIR A:\
+WAIT 800
+SEND TYPE A:\IDET2.CPP
+WAIT 800
+SEND TYPE A:\MAIN.CPP
+WAIT 800

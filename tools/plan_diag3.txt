@@ -1,0 +1,21 @@
+WAIT 2500
+SEND RUN hello.py
+WAIT 3000
+SEND REPL
+WAIT 1200
+SEND x = "abcdef"
+WAIT 900
+SEND x
+WAIT 900
+SEND len(x)
+WAIT 900
+SEND print("Compiled " + "abc" + " -> " + "X")
+WAIT 900
+SEND [1, "a", 2.5]
+WAIT 900
+RAW \x04
+WAIT 1500
+SEND CC A:\hello.cpp
+WAIT 30000
+SEND hello
+WAIT 1500

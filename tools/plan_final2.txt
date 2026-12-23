@@ -1,0 +1,18 @@
+# 最终回归：核心命令 / A: B: / 运行示例 / 虚拟内存 / OOM / dev 设备
+WAIT 500
+SEND VER
+SEND DIR A:\
+SEND DIR B:\
+SEND DRIVES
+SEND MEM
+SEND TYPE A:\setupinfo.txt
+SEND RUN hello.bat
+SEND RUN hello.py
+SEND PY B:\TESTS\BIG.PY
+WAIT 5000
+SEND MEM
+SEND PY B:\TESTS\OOM4.PY
+WAIT 3000
+SEND TYPE A:\dev\mem
+SEND VER
+WAIT 800

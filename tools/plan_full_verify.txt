@@ -1,0 +1,21 @@
+WAIT 800
+SEND DRIVES
+WAIT 800
+SEND DIR A:\MPYLIB
+WAIT 800
+SEND DIR A:\MPYLIB\full
+WAIT 800
+SEND DIR A:\MPYLIB\full\python-stdlib
+WAIT 800
+SEND DIR A:\MPYLIB\full\micropython
+WAIT 800
+SEND DIR A:\MPYLIB\full\python-ecosys
+WAIT 800
+SEND TYPE A:\MPYLIB\full\python-stdlib\string\string\__init__.py
+WAIT 800
+SEND RUN A:\MPYT\t_import.py
+WAIT 1500
+SEND RUN A:\MPYT\t_misc.py
+WAIT 3000
+SEND MEM
+WAIT 800

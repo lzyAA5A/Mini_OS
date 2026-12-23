@@ -1,0 +1,20 @@
+# SD 卡（B:）读写/切换测试：只在自建 M_TEST 目录里操作并清理
+WAIT 800
+SEND B:
+SEND DIR
+SEND MD M_TEST
+SEND CD M_TEST
+SEND ECHO hello sd > note.txt
+SEND TYPE note.txt
+SEND COPY note.txt note2.txt
+SEND DEL note2.txt
+SEND DEL note.txt
+SEND CD ..
+SEND RD M_TEST
+SEND A:
+SEND CD B:\DOS
+SEND CD ..
+SEND TYPE B:\README.TXT
+SEND A:
+SEND DRIVES
+WAIT 500

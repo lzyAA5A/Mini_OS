@@ -1,0 +1,10 @@
+import math
+print("isclose", math.isclose(1.0, 1.0))
+print("isclose2", math.isclose(1.0, 1.0000000001))
+print("isclose3", math.isclose(1.0, 2.0))
+print("deg", math.degrees(math.pi))
+print("rad", math.radians(180))
+print("powf", math.pow(2, 10))
+print("atan2", math.atan2(1, 1))
+print("isinf", math.isinf(math.inf), math.isnan(math.nan), math.isfinite(1.0))
+print("fabs", math.fabs(-3.5))

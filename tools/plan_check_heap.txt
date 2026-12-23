@@ -1,0 +1,9 @@
+WAIT 800
+SEND TYPE A:\MPYT\u_os_path.py
+WAIT 800
+SEND RUN A:\MPYT\u_os_path.py
+WAIT 1200
+SEND RUN A:\MPYT\t_misc.py
+WAIT 2500
+SEND TYPE A:\MPYT\t_misc.py
+WAIT 800

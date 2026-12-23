@@ -1,0 +1,10 @@
+WAIT 800
+SEND ECHO hello > A:\zz.txt
+SEND DIR A:\
+SEND TYPE A:\zz.txt
+SEND DEL A:\zz.txt
+SEND CD A:\
+SEND DIR
+SEND DIR .
+SEND DIR A:/
+WAIT 500

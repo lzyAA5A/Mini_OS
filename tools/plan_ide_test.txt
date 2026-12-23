@@ -1,0 +1,8 @@
+# CCEDIT selftest (no graphics)
+WAIT 1500
+SEND 
+WAIT 300
+SEND CCEDIT test
+WAIT 3000
+SEND MEM
+WAIT 800

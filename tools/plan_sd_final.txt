@@ -1,0 +1,14 @@
+# SD 最终回归：A:/B: 容量、错误路径、跨盘 REN、回归命令
+WAIT 800
+SEND DIR A:\
+SEND DRIVES
+SEND C:\
+SEND DIR B:\NOPE
+SEND REN A:\readme.txt B:\rm.txt
+SEND B:
+SEND DIR
+SEND TYPE B:\README.TXT
+SEND A:
+SEND TYPE A:\setupinfo.txt
+SEND RUN hello.bat
+WAIT 800

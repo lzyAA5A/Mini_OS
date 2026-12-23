@@ -1,0 +1,6 @@
+# nofs boot hang probe
+WAIT 3000
+SEND VER
+WAIT 2000
+SEND DRIVES
+WAIT 1500

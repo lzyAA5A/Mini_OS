@@ -17,7 +17,13 @@ struct Setup {
   DisplayMode dispMode = DM_TEXT;
   int psram = 0;              // 本机无 PSRAM，只能为 0
   int speaker = 5;            // 扬声器音量 0..10（0 = 关，10 = 最大）
+  int sdSwap = 1024;          // SD 交换文件大小 KB（B:\SWAP.SYS；0 = 不用 SD 做 swap）
+  int flashSwap = 256;        // Flash 交换文件大小 KB（A:\SWAP.SYS；SD 不可用或 SD_SWAP=0 时用）
 };
+
+// swap 大小上限（KB）：SD 卡很宽裕，internal flash (A: FFat ≈ 4.9MB) 留出文件空间
+#define SD_SWAP_MAX_KB 16384
+#define FLASH_SWAP_MAX_KB 2048
 
 extern Setup g_setup;
 

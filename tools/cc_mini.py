@@ -190,6 +190,7 @@ LC_LC = []
 
 BBUF = []
 BCT = ""
+BCTL = []
 CHARB = ""
 TY_STR = 0
 TY_VOID = 0
@@ -210,38 +211,50 @@ def serr(msg, ln):
 def bb_new():
     BBUF = []
     BCT = ""
+    BCTL = []
 
 
 def bb_add(s):
     n = len(s)
     if n == 0:
         return
-    if n <= 4:
-        if len(BCT) + n > 24:
-            if BCT != "":
-                BBUF.append(BCT)
+    # 每个 BBUF 条目 = 一个 MiniPython 列表元素（Value 80B + 长字符串），所以
+    # 条目越大越省堆。小块（≤24 字符）先攒进 BCT 字符串（≤24 字符的拼接不计费），
+    # 攒满 24 字符塞进 BCTL；BCTL 满 4 块（≈96 字符）就 join 成一个大条目放进
+    # BBUF（一次计费 96 字节，约 1 字节/字符，和旧方案同量级）。
+    # 7.4KB 源：BBUF ≈ 77 条 × 185B ≈ 14KB（旧方案 440 条 × 113B ≈ 50KB）。
+    if n > 24:
+        if BCT != "":
+            BCTL.append(BCT)
             BCT = ""
-        BCT = BCT + s
-        return
-    if n <= 24 and len(BCT) + n <= 96:
-        BCT = BCT + s
-        return
-    if BCT != "":
-        BBUF.append(BCT)
-        BCT = ""
-    if n <= 96:
-        BCT = s
-    else:
+        if len(BCTL) > 0:
+            j = join(BCTL)
+            BBUF.append(j)
+            BCTL = []
         BBUF.append(s)
+        return
+    if len(BCT) + n > 24:
+        BCTL.append(BCT)
+        BCT = ""
+        if len(BCTL) >= 4:
+            j = join(BCTL)
+            BBUF.append(j)
+            BCTL = []
+    BCT = BCT + s
 
 
 def bb_get():
     if BCT != "":
-        BBUF.append(BCT)
+        BCTL.append(BCT)
         BCT = ""
+    if len(BCTL) > 0:
+        j = join(BCTL)
+        BBUF.append(j)
+        BCTL = []
     out = join(BBUF)
     BBUF = []
     BCT = ""
+    BCTL = []
     return out
 
 

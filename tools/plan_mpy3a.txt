@@ -1,0 +1,33 @@
+WAIT 2600
+SEND 
+WAIT 300
+SEND REPL
+WAIT 1200
+SEND import binascii
+WAIT 900
+SEND print(binascii.hexlify("Hi"), binascii.unhexlify("4869"), binascii.unhexlify("AbCd"))
+WAIT 900
+SEND import base64
+WAIT 900
+SEND print(base64.b64encode("Man"), base64.b64decode("TWFu"))
+WAIT 900
+SEND print(base64.b64encode("M"), base64.b64decode("TQ=="), base64.b64encode("Ma"))
+WAIT 900
+SEND print(base64.urlsafe_b64encode("a~b"))
+WAIT 900
+SEND import struct
+WAIT 900
+SEND b = struct.pack("<i", [5])
+WAIT 900
+SEND print(binascii.hexlify(b))
+WAIT 900
+SEND print(struct.unpack("<i", b))
+WAIT 900
+SEND print(binascii.hexlify(struct.pack(">h", [-2])), struct.unpack(">h", struct.pack(">h", [-2])))
+WAIT 900
+SEND print(binascii.hexlify(struct.pack("<q", [-5])), struct.unpack("<q", struct.pack("<q", [-5])))
+WAIT 900
+SEND print(struct.unpack("<d", struct.pack("d", [3.5])), struct.calcsize("<iihq"))
+WAIT 900
+CTRL 4
+WAIT 1200

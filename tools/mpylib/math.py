@@ -1,6 +1,7 @@
 # MiniPython math (A:\MPYLIB\math.py)
-# 函数直接转调解释器内建；角度换算与 isclose 用 MiniPython 写。
-# 未移植：comb/perm/lcm/gcd（无位运算，可自行用循环写）、frexp/ldexp/modf（无 tuple）。
+# 函数直接转调解释器内建；角度换算、isclose、整数组合数学用 MiniPython 写。
+# 另外提供：factorial(n) comb(n, k) perm(n, k) gcd(a, b) lcm(a, b) prod(data) fsum(data)
+# 未移植：frexp/ldexp/modf（无 tuple）、erf/gamma（无该内建）、复数（cmath）。
 pi = 3.141592653589793
 e = 2.718281828459045
 tau = 6.283185307179586
@@ -119,3 +120,85 @@ def isclose(a, b, rel_tol=0.000000001, abs_tol=0.0):
     if d <= abs_tol:
         return True
     return False
+
+
+def factorial(n):
+    if n < 0:
+        error("ValueError: factorial() not defined for negative values")
+    r = 1
+    i = 2
+    while i <= n:
+        r = r * i
+        i += 1
+    return r
+
+
+def comb(n, k):
+    if k < 0 or k > n:
+        return 0
+    kk = k
+    if kk > n - kk:
+        kk = n - kk
+    r = 1
+    i = 1
+    while i <= kk:
+        r = r * (n - kk + i) // i
+        i += 1
+    return r
+
+
+def perm(n, k=None):
+    if k == None:
+        return factorial(n)
+    if k < 0 or k > n:
+        return 0
+    r = 1
+    i = 0
+    while i < k:
+        r = r * (n - i)
+        i += 1
+    return r
+
+
+def gcd(a, b):
+    x = a
+    if x < 0:
+        x = -x
+    y = b
+    if y < 0:
+        y = -y
+    while y != 0:
+        t = x % y
+        x = y
+        y = t
+    return x
+
+
+def lcm(a, b):
+    x = a
+    if x < 0:
+        x = -x
+    y = b
+    if y < 0:
+        y = -y
+    if x == 0 or y == 0:
+        return 0
+    return x // gcd(x, y) * y
+
+
+def prod(data):
+    r = 1
+    i = 0
+    while i < len(data):
+        r = r * data[i]
+        i += 1
+    return r
+
+
+def fsum(data):
+    s = 0.0
+    i = 0
+    while i < len(data):
+        s = s + data[i]
+        i += 1
+    return s

@@ -36,3 +36,8 @@ string read_str() {
   cin >> s;
   return s;
 }
+
+// 整行读取（读到回车；带回显与退格，返回值不含换行符）
+string read_line() {
+  return readline();
+}

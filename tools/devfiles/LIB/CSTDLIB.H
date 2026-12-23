@@ -13,6 +13,10 @@
 //   atof(s)            字符串 → double（支持小数点与 e 指数）
 //   rand_range(lo, hi) 闭区间随机整数 [lo, hi]（lo > hi 自动交换）
 //   rand_int(n)        0 .. n-1（n <= 1 返回 0）
+//   randf()            0.0 .. 1.0 的 double 随机数
+//   rand_uniform(a,b)  [a, b] 均匀随机 double
+//   parse_hex(s)       十六进制字符串 → int（允许 0x 前缀与负号）
+//   div_floor/mod_floor 向下取整的除/余（与数学定义一致，处理负数）
 
 int atoi(string s) {
   int i = 0;
@@ -98,4 +102,57 @@ int rand_range(int lo, int hi) {
 int rand_int(int n) {
   if (n <= 1) return 0;
   return rand() % n;
+}
+
+double randf() { return rand() / 32767.0; }
+
+double rand_uniform(double lo, double hi) { return lo + (hi - lo) * randf(); }
+
+int hex_digit(int c) {
+  if (c >= 48 && c <= 57) return c - 48;
+  if (c >= 65 && c <= 70) return c - 55;
+  if (c >= 97 && c <= 102) return c - 87;
+  return -1;
+}
+
+int parse_hex(string s) {
+  int i = 0;
+  int n = slen(s);
+  int neg = 0;
+  while (i < n && (schar(s, i) == 32 || (schar(s, i) >= 9 && schar(s, i) <= 13))) i = i + 1;
+  if (i < n && (schar(s, i) == 45 || schar(s, i) == 43)) {
+    if (schar(s, i) == 45) neg = 1;
+    i = i + 1;
+  }
+  if (i + 1 < n) {
+    if (schar(s, i) == 48 && (schar(s, i + 1) == 120 || schar(s, i + 1) == 88)) i = i + 2;
+  }
+  int v = 0;
+  while (i < n) {
+    int d = hex_digit(schar(s, i));
+    if (d < 0) break;
+    v = v * 16 + d;
+    i = i + 1;
+  }
+  if (neg != 0) return -v;
+  return v;
+}
+
+int div_floor(int a, int b) {
+  if (b == 0) return 0;
+  int r = a % b;
+  int q = (a - r) / b;  // 整除 → 截断商
+  if (r != 0) {
+    if ((a < 0 && b > 0) || (a > 0 && b < 0)) q = q - 1;
+  }
+  return q;
+}
+
+int mod_floor(int a, int b) {
+  if (b == 0) return 0;
+  int r = a % b;
+  if (r != 0) {
+    if ((a < 0 && b > 0) || (a > 0 && b < 0)) r = r + b;
+  }
+  return r;
 }

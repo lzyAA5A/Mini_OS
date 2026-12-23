@@ -6,6 +6,7 @@
 #include "term.h"
 #include "vfs.h"
 #include "sdcard.h"
+#include "setupinfo.h"
 
 static bool s_ready = false;
 static bool s_on_sd = false;
@@ -44,17 +45,37 @@ void vmem_begin() {
   s_out_kb = 0;
   s_in_kb = 0;
   s_path.clear();
-  if (vfs_drive_ready('B')) {
+  s_on_sd = false;
+  s_total_kb = 0;
+  // 交换区大小来自 setupinfo：SD_SWAP（B:\SWAP.SYS）优先；SD_SWAP=0 或无 SD 时用
+  // FLASH_SWAP（A:\SWAP.SYS）；两者都 0 → 关闭 swap（只保留软内存池）
+  int sd_kb = g_setup.sdSwap;
+  int fl_kb = g_setup.flashSwap;
+  if (sd_kb < 0) sd_kb = 0;
+  if (fl_kb < 0) fl_kb = 0;
+  if (sd_kb > SD_SWAP_MAX_KB) sd_kb = SD_SWAP_MAX_KB;
+  if (fl_kb > FLASH_SWAP_MAX_KB) fl_kb = FLASH_SWAP_MAX_KB;
+  if (vfs_drive_ready('B') && sd_kb > 0) {
     s_on_sd = true;
-    s_total_kb = VMEM_SWAP_KB_SD;
+    s_total_kb = sd_kb;
     s_path = "B:\\SWAP.SYS";
-  } else {
+  } else if (fl_kb > 0) {
     s_on_sd = false;
-    s_total_kb = VMEM_SWAP_KB_FLASH;
+    s_total_kb = fl_kb;
     s_path = "A:\\SWAP.SYS";
+  } else {
+    term_setColor(COL_CYAN);
+    term_printf("Swap: off (SD_SWAP=0, FLASH_SWAP=0)\n");
+    term_setColor(COL_WHITE);
+    term_flush();
+    return;
   }
   if (!ensureSwapFile(s_path, s_total_kb)) {
     Serial.printf("[VMEM] swap file unavailable: %s\n", s_path.c_str());
+    term_setColor(COL_RED);
+    term_printf("Swap: unavailable (%s %dKB)\n", s_path.c_str(), s_total_kb);
+    term_setColor(COL_WHITE);
+    term_flush();
     s_total_kb = 0;
     s_path.clear();
     return;

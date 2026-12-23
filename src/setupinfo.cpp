@@ -9,6 +9,7 @@
 #include "proc.h"
 #include "term.h"
 #include "sound.h"
+#include "vmem.h"
 #include "esp_mac.h"
 
 Setup g_setup;
@@ -55,6 +56,8 @@ void setupinfo_make_default() {
   g_setup.dispMode = DM_TEXT;
   g_setup.psram = 0;
   g_setup.speaker = 5;
+  g_setup.sdSwap = 1024;
+  g_setup.flashSwap = 256;
 }
 
 static bool parseResolution(const std::string &v, int *w, int *h) {
@@ -146,6 +149,16 @@ static int parseIntoSetup(const std::string &txt) {
       if (v > 10) v = 10;
       g_setup.speaker = v;
       count++;
+    } else if (key == "sd_swap") {
+      int kb = atoi(val.c_str());
+      if (kb < 0) kb = 0;
+      g_setup.sdSwap = kb;
+      count++;
+    } else if (key == "flash_swap") {
+      int kb = atoi(val.c_str());
+      if (kb < 0) kb = 0;
+      g_setup.flashSwap = kb;
+      count++;
     }
   }
   return count;
@@ -165,10 +178,13 @@ std::string setupinfo_text() {
            "name:%s\n"
            "display_mode:%s\n"
            "PSRAM:%d\n"
-           "SPEAKER:%d\n",
+           "SPEAKER:%d\n"
+           "SD_SWAP:%d\n"
+           "FLASH_SWAP:%d\n",
            g_setup.resW, g_setup.resH, g_setup.memsize, (double)MINIOS_SYSTEMVER, g_setup.cores,
            g_setup.macw, g_setup.macb, g_setup.wifiOn, g_setup.btOn, g_setup.name,
-           g_setup.dispMode == DM_GRAPH ? "graph" : "text", g_setup.psram, g_setup.speaker);
+           g_setup.dispMode == DM_GRAPH ? "graph" : "text", g_setup.psram, g_setup.speaker,
+           g_setup.sdSwap, g_setup.flashSwap);
   return std::string(buf);
 }
 
@@ -196,6 +212,16 @@ static void sanitizeSetup() {
   if (g_setup.cores > 2) g_setup.cores = 2;
   if (g_setup.speaker < 0) g_setup.speaker = 0;
   if (g_setup.speaker > 10) g_setup.speaker = 10;
+  if (g_setup.sdSwap < 0) g_setup.sdSwap = 0;
+  if (g_setup.sdSwap > SD_SWAP_MAX_KB) {
+    g_setup.sdSwap = SD_SWAP_MAX_KB;
+    g_setup_warn += "SD_SWAP over max 16384KB, clamped; ";
+  }
+  if (g_setup.flashSwap < 0) g_setup.flashSwap = 0;
+  if (g_setup.flashSwap > FLASH_SWAP_MAX_KB) {
+    g_setup.flashSwap = FLASH_SWAP_MAX_KB;
+    g_setup_warn += "FLASH_SWAP over max 2048KB, clamped; ";
+  }
 }
 
 bool setupinfo_begin() {
@@ -238,6 +264,7 @@ bool setupinfo_set(const char *key_, const char *value, std::string *msg) {
   std::string val = trim(value ? value : "");
   toLowerStr(key);
   bool changed = true;
+  bool swapChanged = false;
   if (key == "screen_resolution") {
     int w, h;
     if (!parseResolution(val, &w, &h)) {
@@ -332,6 +359,28 @@ bool setupinfo_set(const char *key_, const char *value, std::string *msg) {
     g_setup.speaker = v;
     sound_set_volume(v);  // 立即生效
     if (v > 0) sound_beep(880, 60);  // 试听提示音（0 档静音）
+  } else if (key == "sd_swap" || key == "flash_swap") {
+    char *endp = nullptr;
+    long lv = strtol(val.c_str(), &endp, 10);
+    if (endp == val.c_str() || (endp && *endp != 0)) {
+      if (msg) *msg = "swap size must be a number in KB (0 = off)";
+      return false;
+    }
+    int kb = (int)lv;
+    int maxkb = (key == "sd_swap") ? SD_SWAP_MAX_KB : FLASH_SWAP_MAX_KB;
+    if (kb < 0) {
+      kb = 0;
+      if (msg) *msg = "swap size range 0.." + std::to_string(maxkb) + "KB, clamped";
+    }
+    if (kb > maxkb) {
+      kb = maxkb;
+      if (msg) *msg = "swap size range 0.." + std::to_string(maxkb) + "KB, clamped";
+    }
+    if (key == "sd_swap")
+      g_setup.sdSwap = kb;
+    else
+      g_setup.flashSwap = kb;
+    swapChanged = true;
   } else if (key == "macw" || key == "macb" || key == "systemver") {
     if (msg) *msg = key + " is read-only";
     return false;
@@ -345,5 +394,21 @@ bool setupinfo_set(const char *key_, const char *value, std::string *msg) {
   bool ok = vfs_write_all(SETUP_PATH, txt.c_str(), txt.size());
   vfs_write_all(SETUP_BAK, txt.c_str(), txt.size());
   if (!ok && msg) *msg = "save failed";
+  if (ok && swapChanged) {
+    if (vmem_used_kb() > 0) {
+      if (msg) *msg = "swap in use; new size applies at next boot";
+    } else {
+      vmem_begin();  // 立即按新大小重建交换文件（会打印 Swap: 行）
+      char b[80];
+      if (vmem_ready())
+        snprintf(b, sizeof(b), "swap %dKB on %s", vmem_total_kb(), vmem_path());
+      else
+        snprintf(b, sizeof(b), "swap off");
+      if (msg) {
+        if (!msg->empty()) *msg += "; ";
+        *msg += b;
+      }
+    }
+  }
   return ok;
 }
